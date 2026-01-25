@@ -5,15 +5,12 @@ import pandas as pd
 num_pilot = 1
 avg_wt_person = 200 # lb
 total_wt_explosives = 6880 # lb
-total_wt_avionics = 2500 # lb
 
 W_crew = num_pilot * (avg_wt_person) # lb
 print("W_crew: " + str(W_crew) + " lb")
 
 W_payload = total_wt_explosives # lb
 print("W_payload: " + str(W_payload) + " lb")
-
-W_avionics = total_wt_avionics # lb
 
 L_D_max = 21.5
 L_D = 0.94 * L_D_max       # Fighter cruise L/D
@@ -50,7 +47,7 @@ C = -0.13
 while delta > err:
     W0_history.append(W0)
     We_W0 = A * W0**C
-    W0_new = (W_crew + W_payload + W_avionics) / (1 - Wf_W0 - We_W0)
+    W0_new = (W_crew + W_payload) / (1 - Wf_W0 - We_W0)
     delta = abs(W0_new - W0) / abs(W0_new)
     W0 = W0_new
 
